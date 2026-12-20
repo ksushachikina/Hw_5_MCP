@@ -1,6 +1,6 @@
 # Отчет по ДЗ 5
 
-Я нарешал на 4
+Я нарешал на 6
 
 ## 4. Готовый инструмент на localhost
 
@@ -85,4 +85,16 @@ content-type: application/json
 content-length: 135
 
 {"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
+```
+```
+curl -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "lookup_club_room", "arguments": {"club_id": "ORBIT"}}}' -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -H "MCP-Protocol-Version: 2025-11-25" -i http://127.0.0.1:8000/mcp
+```
+```
+HTTP/1.1 200 OK
+date: Sun, 20 Dec 2026 20:51:09 GMT
+server: uvicorn
+content-type: application/json
+content-length: 175
+
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}
 ```
