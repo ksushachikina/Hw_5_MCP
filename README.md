@@ -19,7 +19,17 @@ content-length: 275
 
 {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}% 
 ```
-- `notifications/initialized`: моя команда и HTTP-статус
+- `notifications/initialized`: 
+```
+curl -d '{"jsonrpc": "2.0", "method": "notifications/initialized"}' -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -H "MCP-Protocol-Version: 2025-11-25" -i http://127.0.0.1:8000/mcp
+```
+```
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 18:44:17 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+```
 - `tools/list`: моя команда и ответ
 - `tools/call`: моя команда и ответ
 - На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:
